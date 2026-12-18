@@ -7,14 +7,7 @@ var socketIo = require('socket.io');
 
 var app = express();
 var server = http.Server(app);
-var io = socketIo.listen(server);
-
-io.set('transports', ['websocket']);
-io.enable('browser client minification');
-io.enable('browser client etag');
-io.enable('browser client gzip');
-io.set('log level', 0);
-io.set('log colors', false);
+var io = socketIo(server, { transports: ['websocket'] });
 
 app.use(compression());
 app.use('/', express.static(path.join(__dirname, 'public')));
